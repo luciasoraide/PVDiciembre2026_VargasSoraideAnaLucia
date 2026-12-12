@@ -19,6 +19,53 @@ function Clientes() {
     //guarda el cliente seleccionado para modificarlo
     const [clienteEditar, setClienteEditar] = useState(null)
 
+    //actualiza los datos del cliente seleccionado
+    function guardarCambios() {
+
+        //recorre los clientes para encontrar el que fue modificado
+        const clientesActualizados = clientes.map((cliente) => {
+
+            //compara los id para identificar al cliente
+            if (cliente.id === clienteEditar.id) {
+
+                //reemplaza sus datos por los datos modificados
+                return clienteEditar
+            }
+
+            //si no es el cliente seleccionado lo deja igual
+            return cliente
+        })
+
+        //actualiza la lista de clientes
+        setClientes(clientesActualizados)
+
+        //cierra formulario
+        setClienteEditar(null)
+    }
+    
+    //marca un cliente como eliminado sin borrarlo del array
+    function eliminarCliente(id) {
+
+        //preguntamos si el usuario confirma la eliminación
+        const confirmar = window.confirm('¿Desea eliminar este cliente?')
+
+        if (confirmar) {
+
+            //creamos una nueva lista modificando el estado del cliente
+            const clientesActualizados = clientes.map((cliente) => {
+
+            if (cliente.id === id) {
+                return { ...cliente, eliminado: true }
+            }
+
+            return cliente
+            })
+
+            //actualizamos la lista de clientes
+            setClientes(clientesActualizados)
+        }
+    }
+
     //useEffect ejecuta la consulta cuando se carga el componente
     useEffect(() => {
 
@@ -260,8 +307,10 @@ function Clientes() {
                                 </button>
 
                                 {/* pendiente */}
-                                <button className="btn btn-success">
-                                    Guardar cambios
+                                <button
+                                    className="btn btn-success"
+                                    onClick={guardarCambios}>
+                                        Guardar cambios
                                 </button>
                             </div>
                         </div>
