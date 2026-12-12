@@ -1,12 +1,12 @@
-//componente principal de React
+import Clientes from './pages/Clientes'
+
 function App() {
 
-  //mensaje para comprobar que React funciona
   return (
-    <div className="container mt-5">
-      <h1>Vista de Clientes</h1>
-      <p>Aplicación de gestión de clientes.</p>
+    <div>
+      <Clientes />
     </div>
   )
 }
+
 export default App

@@ -10,7 +10,7 @@ import App from './App.jsx'
 //4) estilos generales
 //5) componente principal de la aplicación
 
-//elemento HTML con el id root y mostramos React
+//elemento HTML con el id root y muestra React
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
