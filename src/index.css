@@ -12,36 +12,34 @@ select {
   font-family: inherit;
 }
 
-.encabezado-rosa {
-  background-color: #e78aaf;
-  color: white;
+h1 {
+  color: #a83265;
+  font-weight: bold;
 }
 
-.encabezado-rosa th {
+.encabezado-rosa th{
   background-color: #e78aaf;
   color: white;
   padding: 15px;
-  border-color: #ffffff;
+  border-color: white;
 }
 
-.btn-primary {
+.table {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.btn-primary, .btn-success {
   background-color: #e78aaf;
   border-color: #e78aaf;
+  color: white;
 }
 
-.btn-primary:hover {
+.btn-primary:hover, .btn-success:hover{
   background-color: #d66b98;
   border-color: #d66b98;
-}
-
-.btn-success {
-  background-color: #e78aaf;
-  border-color: #e78aaf;
-}
-
-.btn-success:hover {
-  background-color: #d66b98;
-  border-color: #d66b98;
+  color: white;
 }
 
 .btn-warning {
@@ -50,9 +48,16 @@ select {
   color: white;
 }
 
+.btn-warning:hover {
+  background-color: #e78aaf;
+  border-color: #e78aaf;
+  color: white;
+}
+
 .btn-danger {
   background-color: #d66b98;
   border-color: #d66b98;
+  color: white;
 }
 
 .btn-info {
@@ -65,4 +70,14 @@ select {
   background-color: #e78aaf;
   border-color: #e78aaf;
   color: white;
+}
+
+.form-control:focus {
+  border-color: #d95d91;
+  box-shadow: 0 0 0 0.2rem rgba(217, 93, 145, 0.2);
+}
+
+.modal-content {
+  border-radius: 12px;
+  border: none;
 }
