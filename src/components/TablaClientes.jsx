@@ -1,66 +1,66 @@
 function TablaClientes({ clientes, onVer, onEditar, onEliminar }) {
-  return (
-    <div className="table-responsive">
-        <table className="table table-striped table-hover">
+    return (
+        <div className="table-responsive">
+            <table className="table table-striped table-hover">
 
-            <thead className="encabezado-rosa">
-                <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Apellido</th>
-                    <th>Email</th>
-                    <th>Teléfono</th>
-                    <th>Ciudad</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
+                <thead className="encabezado-rosa">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Ciudad</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
 
-            <tbody>
-                {clientes.length > 0 ? (
-                    clientes.map((cliente) => (
-                    <tr key={cliente.id}>
-                        <td>{cliente.id}</td>
-                        <td>{cliente.name.firstname}</td>
-                        <td>{cliente.name.lastname}</td>
-                        <td>{cliente.email}</td>
-                        <td>{cliente.phone}</td>
-                        <td>{cliente.address.city}</td>
+                <tbody>
+                    {clientes.length > 0 ? (
+                        clientes.map((cliente) => (
+                        <tr key={cliente.id}>
+                            <td>{cliente.id}</td>
+                            <td>{cliente.name.firstname}</td>
+                            <td>{cliente.name.lastname}</td>
+                            <td>{cliente.email}</td>
+                            <td>{cliente.phone}</td>
+                            <td>{cliente.address.city}</td>
 
-                        <td>
-                            <button
-                                className="btn btn-primary btn-sm me-2"
-                                onClick={() => onVer(cliente)}
-                            >
-                                Ver
-                            </button>
+                            <td>
+                                <button
+                                    className="btn btn-primary btn-sm me-2"
+                                    onClick={() => onVer(cliente)}
+                                >
+                                    Ver
+                                </button>
 
-                            <button
-                                className="btn btn-warning btn-sm me-2"
-                                onClick={() => onEditar(cliente)}
-                            >
-                                Modificar
-                            </button>
+                                <button
+                                    className="btn btn-warning btn-sm me-2"
+                                    onClick={() => onEditar(cliente)}
+                                >
+                                    Modificar
+                                </button>
 
-                            <button
-                                className="btn btn-danger btn-sm"
-                                onClick={() => onEliminar(cliente.id)}
-                            >
-                                Eliminar
-                            </button>
+                                <button
+                                    className="btn btn-danger btn-sm"
+                                    onClick={() => onEliminar(cliente.id)}
+                                >
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    ))
+                    ) : (
+                    <tr>
+                        <td colSpan="7" className="text-center">
+                            No se encontraron clientes.
                         </td>
                     </tr>
-                ))
-                ) : (
-                <tr>
-                    <td colSpan="7" className="text-center">
-                        No se encontraron clientes.
-                    </td>
-                </tr>
-                )}
-            </tbody>
-        </table>
-    </div>
-  )
+                    )}
+                </tbody>
+            </table>
+        </div>
+    )
 }
 
 export default TablaClientes

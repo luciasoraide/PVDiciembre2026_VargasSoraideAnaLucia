@@ -1,6 +1,6 @@
 //función para obtener los clientes desde la API
 export async function obtenerClientes() {
-
+      
   //solicitud a la API
   const respuesta = await fetch('https://fakestoreapi.com/users')
 
