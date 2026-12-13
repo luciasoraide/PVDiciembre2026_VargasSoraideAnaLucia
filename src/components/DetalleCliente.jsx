@@ -1,0 +1,50 @@
+function DetalleCliente({ cliente, onCerrar }) {
+
+    //si no hay cliente seleccionado no muestra el detalle
+    if (!cliente) {
+        return null
+    }
+
+    return (
+        <>
+            <div className="modal-backdrop fade show"></div>
+
+            {/* datos del cliente */}
+            <div className="modal fade show d-block" tabIndex="-1">
+                <div className="modal-dialog modal-dialog-centered">
+                    <div className="modal-content">
+
+                        <div className="modal-header">
+                            <h5 className="modal-title">Datos del cliente</h5>
+
+                            <button
+                                className="btn-close"
+                                onClick={onCerrar}
+                            ></button>
+                        </div>
+
+                        <div className="modal-body">
+                            <p><strong>ID:</strong> {cliente.id}</p>
+                            <p><strong>Nombre:</strong> {cliente.name.firstname}</p>
+                            <p><strong>Apellido:</strong> {cliente.name.lastname}</p>
+                            <p><strong>Email:</strong> {cliente.email}</p>
+                            <p><strong>Teléfono:</strong> {cliente.phone}</p>
+                            <p><strong>Ciudad:</strong> {cliente.address.city}</p>
+                        </div>
+
+                        <div className="modal-footer">
+                            <button
+                                className="btn btn-secondary"
+                                onClick={onCerrar}
+                            >
+                                Cerrar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </>
+    )
+}
+
+export default DetalleCliente
