@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react'
+
+import Buscador from '../components/Buscador'
+import TablaClientes from '../components/TablaClientes'
+
 import { obtenerClientes } from '../services/clientes'
 
 function Clientes() {
