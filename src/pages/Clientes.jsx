@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import Buscador from '../components/Buscador'
 import TablaClientes from '../components/TablaClientes'
+import FormularioCliente from '../components/FormularioCliente'
 
 import { obtenerClientes } from '../services/clientes'
 
@@ -21,22 +22,6 @@ function Clientes() {
 
     //guarda el texto ingresado en el buscador
     const [busqueda, setBusqueda] = useState('')
-
-    //datos iniciales del formulario para agregar clientes
-    const datosIniciales = {
-        name: { firstname: '', lastname: '' },
-        email: '',
-        phone: '',
-        username: '',
-        address: {
-            street: '',
-            number: '',
-            city: '',
-            zipcode: ''
-        }
-    }
-
-    const [datosNuevos, setDatosNuevos] = useState(datosIniciales)
 
     //carga los clientes desde localStorage o desde la API
     useEffect(() => {
