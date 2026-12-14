@@ -181,15 +181,26 @@ function Clientes() {
 
             <h1 className="mb-4">Lista de clientes</h1>
 
-            {/* recuperar los 10 clientes originales */}
-            <button
-                type="button"
-                className="btn btn-secondary mb-3"
-                onClick={restablecerClientesOriginales}
-                disabled={restableciendo}
-            >
-                {restableciendo ? 'Restableciendo...' : 'Restablecer clientes originales'}
-            </button>
+            <div className="d-flex flex-wrap gap-2 mb-3">
+                {/* agregar un cliente */}
+                <button
+                    type="button"
+                    className="btn btn-success"
+                    onClick={() => setNuevoCliente(true)}
+                >
+                    Nuevo cliente
+                </button>
+
+                {/* recuperar los 10 clientes originales */}
+                <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={restablecerClientesOriginales}
+                    disabled={restableciendo}
+                >
+                    {restableciendo ? 'Restableciendo...' : 'Restablecer clientes originales'}
+                </button>
+            </div>
 
             {/* mensajes de confirmación y error */}
             {mensaje && (
@@ -199,15 +210,6 @@ function Clientes() {
             {errorRestablecer && (
                 <div className="alert alert-danger">{errorRestablecer}</div>
             )}
-
-            {/* agregar un cliente */}
-            <button
-                type="button"
-                className="btn btn-success mb-3"
-                onClick={() => setNuevoCliente(true)}
-            >
-                Nuevo cliente
-            </button>
 
             {/* busqueda */}
             <Buscador

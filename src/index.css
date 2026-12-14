@@ -91,3 +91,35 @@ h1 {
 .modal {
   z-index: 1055;
 }
+
+@media (max-width: 575.98px) {
+  .modal-formulario-cliente .modal-dialog {
+    height: calc(100% - 1rem);
+    margin: 0.5rem;
+  }
+
+  .modal-formulario-cliente .modal-content {
+    height: 100%;
+    max-height: 100%;
+  }
+
+  .modal-formulario-cliente form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .modal-formulario-cliente .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-formulario-cliente .modal-header,
+  .modal-formulario-cliente .modal-footer {
+    flex-shrink: 0;
+  }
+}
