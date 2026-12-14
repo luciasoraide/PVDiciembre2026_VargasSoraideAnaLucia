@@ -139,16 +139,18 @@ function Clientes() {
     }
 
     //filtra los clientes por apellido o ciudad
-    const clientesFiltrados = clientes.filter((cliente) => {
-        const apellido = (cliente.name?.lastname || '').toLowerCase()
-        const ciudad = (cliente.address?.city || '').toLowerCase()
-        const texto = busqueda.trim().toLowerCase()
+    const clientesFiltrados = clientes
+        .filter((cliente) => {
+            const apellido = (cliente.name?.lastname || '').toLowerCase()
+            const ciudad = (cliente.address?.city || '').toLowerCase()
+            const texto = busqueda.trim().toLowerCase()
 
-        return (
-            !cliente.eliminado &&
-            (apellido.includes(texto) || ciudad.includes(texto))
-        )
-    })
+            return (
+                !cliente.eliminado &&
+                (apellido.includes(texto) || ciudad.includes(texto))
+            )
+        })
+        .sort((clienteA, clienteB) => Number(clienteA.id) - Number(clienteB.id))
 
     //muestra un mensaje mientras se cargan los datos
     if (cargando) {
