@@ -168,7 +168,7 @@ function Clientes() {
                 <p className="text-danger">{error}</p>
 
                 <button
-                    className="btn btn-primary"
+                    className="btn btn-primary btn-accion btn-recargar"
                     onClick={restablecerClientesOriginales}
                     disabled={restableciendo}
                 >
@@ -187,7 +187,7 @@ function Clientes() {
                 {/* agregar un cliente */}
                 <button
                     type="button"
-                    className="btn btn-success"
+                    className="btn btn-success btn-accion btn-nuevo"
                     onClick={() => setNuevoCliente(true)}
                 >
                     Nuevo cliente
@@ -196,7 +196,7 @@ function Clientes() {
                 {/* recuperar los 10 clientes originales */}
                 <button
                     type="button"
-                    className="btn btn-secondary"
+                    className="btn btn-secondary btn-accion btn-restablecer"
                     onClick={restablecerClientesOriginales}
                     disabled={restableciendo}
                 >

@@ -57,8 +57,8 @@ h1 {
 }
 
 .btn-danger {
-  background-color: #d66b98;
-  border-color: #d66b98;
+  background-color: #6b8dd6;
+  border-color: #6b84d6;
   color: white;
 }
 
@@ -72,6 +72,87 @@ h1 {
   background-color: #e78aaf;
   border-color: #e78aaf;
   color: white;
+}
+
+.btn-accion {
+  background-color: var(--color-boton);
+  border-color: var(--color-boton);
+  color: white;
+  transition: filter 0.2s ease;
+}
+
+.btn-accion:hover,
+.btn-accion:focus-visible {
+  background-color: var(--color-boton);
+  border-color: var(--color-boton);
+  color: white;
+  filter: brightness(0.88);
+}
+
+.btn-mostrar {
+  --color-boton: #5578b5;
+}
+
+.btn-modificar {
+  --color-boton: #4f8489;
+}
+
+.btn-eliminar {
+  --color-boton: #904fa9;
+}
+
+.btn-recargar {
+  --color-boton: #3f7d82;
+}
+
+.btn-nuevo {
+  --color-boton: #6ef39a;
+}
+
+.btn-restablecer {
+  --color-boton: hsl(264, 100%, 78%);
+}
+
+.btn-cancelar {
+  --color-boton: #62738d;
+}
+
+.btn-guardar {
+  --color-boton: hsl(195, 83%, 62%);
+}
+
+.btn-cerrar-icono {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  opacity: 1;
+  background-image: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-cerrar-icono::after {
+  content: '×';
+  color: var(--color-boton);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.btn-cerrar-icono:hover::after {
+  filter: brightness(0.75);
+}
+
+.btn-cerrar-formulario {
+  --color-boton: #a6537a;
+}
+
+.btn-cerrar-detalle {
+  --color-boton: #63588f;
+}
+
+.btn-cerrar-detalle-texto {
+  --color-boton: #865d91;
 }
 
 .form-control:focus {

@@ -25,7 +25,7 @@ function DetalleCliente({ cliente, onCerrar }) {
 
                             <button
                                 type="button"
-                                className="btn-close"
+                                className="btn-close btn-cerrar-icono btn-cerrar-detalle"
                                 onClick={onCerrar}
                                 aria-label="Cerrar"
                             ></button>
@@ -47,7 +47,7 @@ function DetalleCliente({ cliente, onCerrar }) {
                         <div className="modal-footer">
                             <button
                                 type="button"
-                                className="btn btn-secondary"
+                                className="btn btn-secondary btn-accion btn-cerrar-detalle-texto"
                                 onClick={onCerrar}
                             >
                                 Cerrar

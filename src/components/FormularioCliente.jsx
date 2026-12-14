@@ -101,7 +101,7 @@ function FormularioCliente({ cliente, onCerrar, onGuardar }) {
 
                                 <button
                                     type="button"
-                                    className="btn-close"
+                                    className="btn-close btn-cerrar-icono btn-cerrar-formulario"
                                     onClick={onCerrar}
                                     aria-labeñ="Cerrar"
                                 ></button>
@@ -170,7 +170,7 @@ function FormularioCliente({ cliente, onCerrar, onGuardar }) {
                             <div className="modal-footer">
                                 <button
                                     type="button"
-                                    className="btn btn-secondary"
+                                    className="btn btn-secondary btn-accion btn-cancelar"
                                     onClick={onCerrar}
                                 >
                                     Cancelar
@@ -178,7 +178,7 @@ function FormularioCliente({ cliente, onCerrar, onGuardar }) {
 
                                 <button
                                     type="submit"
-                                    className="btn btn-success"
+                                    className="btn btn-success btn-accion btn-guardar"
                                     onClick={guardar}
                                 >
                                     Guardar

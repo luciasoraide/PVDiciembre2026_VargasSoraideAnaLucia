@@ -31,7 +31,7 @@ function TablaClientes({ clientes, onVer, onEditar, onEliminar }) {
                                 <td>
                                     <button
                                         type="button"
-                                        className="btn btn-primary btn-sm me-2"
+                                        className="btn btn-primary btn-sm me-2 btn-accion btn-mostrar"
                                         onClick={() => onVer(cliente)}
                                     >
                                         Mostrar
@@ -39,7 +39,7 @@ function TablaClientes({ clientes, onVer, onEditar, onEliminar }) {
 
                                     <button
                                         type="button"
-                                        className="btn btn-warning btn-sm me-2"
+                                        className="btn btn-warning btn-sm me-2 btn-accion btn-modificar"
                                         onClick={() => onEditar(cliente)}
                                     >
                                         Modificar
@@ -47,7 +47,7 @@ function TablaClientes({ clientes, onVer, onEditar, onEliminar }) {
 
                                     <button
                                         type="button"
-                                        className="btn btn-danger btn-sm"
+                                        className="btn btn-danger btn-sm btn-accion btn-eliminar"
                                         onClick={() => onEliminar(cliente.id)}
                                     >
                                         Eliminar
