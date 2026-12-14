@@ -16,6 +16,11 @@ function Clientes() {
     const [cargando, setCargando] = useState(true)
     const [error, setError] = useState('')
 
+    //restablecimiento de los clientes
+    const [restableciendo, setRestableciendo] = useState(false)
+    const [mensaje, setMensaje] = useState('')
+    const [errorRestablecer, setErrorRestablecer] = useState('')
+
     //guarda el cliente seleccionado para cada acción
     const [clienteVer, setClienteVer] = useState(null)
     const [clienteEditar, setClienteEditar] = useState(null)
@@ -37,7 +42,10 @@ function Clientes() {
                     setClientes(guardados)
                 } else {
                     const datos = await obtenerClientes()
-                    setClientes(datos)
+                    setClientes(datos.map(cliente => ({
+                        ...cliente,
+                        eliminado: false
+                    })))
                 }
             } catch (error) {
                 setError('No se pudieron cargar los clientes.')
@@ -66,39 +74,21 @@ function Clientes() {
     function guardarCliente(datos){
         setClientes((actuales) => {
             if(clienteEditar){
-                return actuales.map((cliente) => 
-                cliente.id === clienteEditar.id
-                    ? { ...datos, id: clienteEditar.id}
-                    : cliente
+                return actuales.map(cliente =>
+                    cliente.id === clienteEditar.id
+                        ? { ...cliente, ...datos }
+                        : cliente
                 )
             }
             const nuevo = {
                 ...datos,
-                id: Math.max(0, ...actuales.map((cliente) => cliente.id)) + 1,
+                id: Math.max(0, ...actuales.map((cliente) => Number(cliente.id) || 0)) + 1,
                 eliminado: false
             }
             return [nuevo, ...actuales]
         })
         setClienteEditar(null)
         setNuevoCliente(false)
-    }
-
-    //guarda los cambios realizados en un cliente
-    function guardarCambios() {
-        if (
-            !clienteEditar.name.firstname.trim() ||
-            !clienteEditar.name.lastname.trim() ||
-            !clienteEditar.email.trim() ||
-            !clienteEditar.phone.trim()
-        ) {
-            alert('Complete los campos obligatorios.')
-            return
-        }
-        const clientesActualizados = clientes.map((cliente) =>
-            cliente.id === clienteEditar.id ? clienteEditar : cliente
-        )
-        setClientes(clientesActualizados)
-        setClienteEditar(null)
     }
 
     //marca un cliente como eliminado sin borrarlo del array
@@ -112,6 +102,39 @@ function Clientes() {
                     : cliente
                 )
             )
+        }
+    }
+
+    // recupera los clientes originales desde la api
+    async function restablecerClientesOriginales() {
+        const confirmar = window.confirm(
+            '¿Desea recuperar los clientes originales?'
+        )
+        if (!confirmar) return
+
+        try {
+            setRestableciendo(true)
+            setErrorRestablecer('')
+            setMensaje('')
+
+            const datos = await obtenerClientes()
+
+            setClientes(datos.map(cliente => ({
+                ...cliente,
+                eliminado: false
+            })))
+
+            setBusqueda('')
+            setClienteEditar(null)
+            setClienteVer(null)
+            setNuevoCliente(false)
+
+            setMensaje('Se recuperaron los ' + datos.length + ' clientes originales.')
+
+        } catch (error) {
+            setErrorRestablecer('No se pudieron recuperar los clientes.')
+        } finally {
+            setRestableciendo(false)
         }
     }
 
@@ -139,58 +162,84 @@ function Clientes() {
     //muestra un mensaje si ocurre un error
     if (error) {
         return (
-            <p className="text-danger text-center mt-5">
-                {error}
-            </p>
+            <div className="text-center mt-5">
+                <p className="text-danger">{error}</p>
+
+                <button
+                    className="btn btn-primary"
+                    onClick={restablecerClientesOriginales}
+                    disabled={restableciendo}
+                >
+                    Volver a cargar clientes
+                </button>
+            </div>
         )
     }
 
     return (
         <div className="container py-4">
 
-        <h1 className="mb-4">Lista de clientes</h1>
+            <h1 className="mb-4">Lista de clientes</h1>
 
-        {/* agregar un cliente */}
-        <button
-            type="button"
-            className="btn btn-success mb-3"
-            onClick={() => setNuevoCliente(true)}
-        >
-            Nuevo cliente
-        </button>
+            {/* recuperar los 10 clientes originales */}
+            <button
+                type="button"
+                className="btn btn-secondary mb-3"
+                onClick={restablecerClientesOriginales}
+                disabled={restableciendo}
+            >
+                {restableciendo ? 'Restableciendo...' : 'Restablecer clientes originales'}
+            </button>
 
-        {/* busqueda */}
-        <Buscador
-            busqueda={busqueda}
-            onBuscar={setBusqueda}
-        />
+            {/* mensajes de confirmación y error */}
+            {mensaje && (
+                <div className="alert alert-success">{mensaje}</div>
+            )}
 
-        {/* tabla clientes filtrados */}
-        <TablaClientes
-            clientes={clientesFiltrados}
-            onVer={verCliente}
-            onEditar={editarCliente}
-            onEliminar={eliminarCliente}
-        />
+            {errorRestablecer && (
+                <div className="alert alert-danger">{errorRestablecer}</div>
+            )}
 
-        {/* ficha cliente seleccionado */}
-        <DetalleCliente
-            cliente={clienteVer}
-            onCerrar={() => setClienteVer(null)}
-        />
+            {/* agregar un cliente */}
+            <button
+                type="button"
+                className="btn btn-success mb-3"
+                onClick={() => setNuevoCliente(true)}
+            >
+                Nuevo cliente
+            </button>
 
-        {/* formulario para crear y modificar clientes */}
-        {(nuevoCliente || clienteEditar) && (
-            <FormularioCliente
-            cliente={clienteEditar}
-            onCerrar={() => {
-                setClienteEditar(null)
-                setNuevoCliente(false)
-            }}
-            onGuardar={guardarCliente}
+            {/* busqueda */}
+            <Buscador
+                busqueda={busqueda}
+                onBuscar={setBusqueda}
             />
 
-        )}
+            {/* tabla clientes filtrados */}
+            <TablaClientes
+                clientes={clientesFiltrados}
+                onVer={verCliente}
+                onEditar={editarCliente}
+                onEliminar={eliminarCliente}
+            />
+
+            {/* ficha cliente seleccionado */}
+            <DetalleCliente
+                cliente={clienteVer}
+                onCerrar={() => setClienteVer(null)}
+            />
+
+            {/* formulario para crear y modificar clientes */}
+            {(nuevoCliente || clienteEditar) && (
+                <FormularioCliente
+                    cliente={clienteEditar}
+                    onCerrar={() => {
+                        setClienteEditar(null)
+                        setNuevoCliente(false)
+                    }}
+                    onGuardar={guardarCliente}
+                />
+            )}
         </div>
     )
 }

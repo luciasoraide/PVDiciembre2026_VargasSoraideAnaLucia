@@ -9,9 +9,13 @@ export async function obtenerClientes() {
     throw new Error('No se pudieron obtener los clientes')
   }
 
-  //convierte la respuesta a formato JSON
   const clientes = await respuesta.json()
 
-  //devuelve la lista de clientes
+  //comprobamos que la API haya devuelto una lista
+  if (!Array.isArray(clientes)) {
+    throw new Error('La respuesta de la API no es una lista de clientes')
+  }
+
+  //clientes obtenidos
   return clientes
 }

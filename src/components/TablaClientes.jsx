@@ -26,6 +26,7 @@ function TablaClientes({ clientes, onVer, onEditar, onEliminar }) {
                                 <td>{cliente.email}</td>
                                 <td>{cliente.phone}</td>
                                 <td>{cliente.address.city}</td>
+                                <td>{cliente.username}</td>
 
                                 {/* botones de cada cliente */}
                                 <td>

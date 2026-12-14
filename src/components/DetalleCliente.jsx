@@ -37,7 +37,11 @@ function DetalleCliente({ cliente, onCerrar }) {
                             <p><strong>Apellido:</strong> {cliente.name?.lastname}</p>
                             <p><strong>Email:</strong> {cliente.email}</p>
                             <p><strong>Teléfono:</strong> {cliente.phone}</p>
-                            <p><strong>Ciudad:</strong> {cliente.address.city}</p>
+                            <p><strong>Nombre de usuario:</strong> {cliente.username}</p>
+                            <p><strong>Calle:</strong> {cliente.address?.street}</p>
+                            <p><strong>Número:</strong> {cliente.address?.number}</p>
+                            <p><strong>Ciudad:</strong> {cliente.address?.city}</p>
+                            <p><strong>Código postal:</strong> {cliente.address?.zipcode}</p>
                         </div>
 
                         <div className="modal-footer">
