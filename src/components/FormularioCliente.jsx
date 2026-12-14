@@ -48,39 +48,42 @@ function FormularioCliente({ cliente, onCerrar, onGuardar }) {
 
     //actualiza nombre y apellido
     function actualizarNombre(campo, valor) {
-        setDatos({
+        setDatos((datos) => ({
             ...datos,
             name: {
                 ...datos.name,
                 [campo]: valor
             }
-        })
+        }))
     }
 
     //actualiza los datos de dirección
     function actualizarDireccion(campo, valor) {
-        setDatos({
+        setDatos((datos) => ({
             ...datos,
             address: {
                 ...datos.address,
                 [campo]: valor
             }
-        })
+        }))
     }
 
-    //valida los campos obligatorios y envía los datos
-    function guardar() {
-        if (
-            !datos.name.firstname.trim() ||
-            !datos.name.lastname.trim() ||
-            !datos.email.trim() ||
-            !datos.phone.trim()
-        ) {
-            alert('Complete los campos obligatorios.')
-            return
-        }
+    //guarda el formulario
+    function guardar(e) {
 
-        onGuardar(datos)
+        //evitamos que se recargue la página
+        e.preventDefault()
+
+        //enviamos los datos al componente principal
+        onGuardar({
+            ...datos,
+            address: {
+                ...datos.address,
+                number: datos.address.number === ''
+                ? ''
+                : Number(datos.address.number)
+            }
+        })
     }
 
     return (
@@ -88,84 +91,100 @@ function FormularioCliente({ cliente, onCerrar, onGuardar }) {
             <div className="modal-backdrop fade show"></div>
 
             <div className="modal fade show d-block" tabIndex="-1">
-                <div className="modal-dialog modal-dialog-centered">
+                <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                     <div className="modal-content">
-                        <div className="modal-header">
-                            <h5 className="modal-title">
-                                {cliente ? 'Modificar cliente' : 'Nuevo cliente'}
-                            </h5>
+                        <form onSubmit={guardar}>
+                            <div className="modal-header">
+                                <h5 className="modal-title">
+                                    {cliente ? 'Modificar cliente' : 'Nuevo cliente'}
+                                </h5>
 
-                            <button
-                                className="btn-close"
-                                onClick={onCerrar}
-                            ></button>
-                        </div>
+                                <button
+                                    type="button"
+                                    className="btn-close"
+                                    onClick={onCerrar}
+                                    aria-labeñ="Cerrar"
+                                ></button>
+                            </div>
 
-                        <div className="modal-body">
+                            {/* campos del formulario */}
+                            <div className="modal-body">
 
-                            <label className="form-label">Nombre</label>
-                            <input
-                                className="form-control mb-3"
-                                value={datos.name.firstname}
-                                onChange={(e) =>
-                                    actualizarNombre('firstname', e.target.value)
-                                }
-                            />
+                                <label className="form-label">Nombre</label>
+                                <input
+                                    type="text"
+                                    className="form-control mb-3"
+                                    value={datos.name.firstname}
+                                    onChange={(e) =>
+                                        actualizarNombre('firstname', e.target.value)
+                                    }
+                                    required
+                                />
 
-                            <label className="form-label">Apellido</label>
-                            <input
-                                className="form-control mb-3"
-                                value={datos.name.lastname}
-                                onChange={(e) =>
-                                    actualizarNombre('lastname', e.target.value)
-                                }
-                            />
+                                <label className="form-label">Apellido</label>
+                                <input
+                                    type="text"
+                                    className="form-control mb-3"
+                                    value={datos.name.lastname}
+                                    onChange={(e) =>
+                                        actualizarNombre('lastname', e.target.value)
+                                    }
+                                    required
+                                />
 
-                            <label className="form-label">Email</label>
-                            <input
-                                type="email"
-                                className="form-control mb-3"
-                                value={datos.email}
-                                onChange={(e) =>
-                                    actualizarCampo('email', e.target.value)
-                                }
-                            />
+                                <label className="form-label">Email</label>
+                                <input
+                                    type="email"
+                                    className="form-control mb-3"
+                                    value={datos.email}
+                                    onChange={(e) =>
+                                        actualizarCampo('email', e.target.value)
+                                    }
+                                    required
+                                />
 
-                            <label className="form-label">Teléfono</label>
-                            <input
-                                className="form-control mb-3"
-                                value={datos.phone}
-                                onChange={(e) =>
-                                    actualizarCampo('phone', e.target.value)
-                                }
-                            />
+                                <label className="form-label">Teléfono</label>
+                                <input
+                                    type="text"
+                                    className="form-control mb-3"
+                                    value={datos.phone}
+                                    onChange={(e) =>
+                                        actualizarCampo('phone', e.target.value)
+                                    }
+                                    required
+                                />
 
-                            <label className="form-label">Ciudad</label>
-                            <input
-                                className="form-control mb-3"
-                                value={datos.address.city}
-                                onChange={(e) =>
-                                    actualizarDireccion('city', e.target.value)
-                                }
-                            />
+                                <label className="form-label">Ciudad</label>
+                                <input
+                                    type="text"
+                                    className="form-control mb-3"
+                                    value={datos.address.city}
+                                    onChange={(e) =>
+                                        actualizarDireccion('city', e.target.value)
+                                    }
+                                />
 
-                        </div>
+                            </div>
 
-                        <div className="modal-footer">
-                            <button
-                                className="btn btn-secondary"
-                                onClick={onCerrar}
-                            >
-                                Cancelar
-                            </button>
+                            {/* botones del formulario */}
+                            <div className="modal-footer">
+                                <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    onClick={onCerrar}
+                                >
+                                    Cancelar
+                                </button>
 
-                            <button
-                                className="btn btn-success"
-                                onClick={guardar}
-                            >
-                                Guardar
-                            </button>
-                        </div>
+                                <button
+                                    type="submit"
+                                    className="btn btn-success"
+                                    onClick={guardar}
+                                >
+                                    Guardar
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>

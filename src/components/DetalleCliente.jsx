@@ -10,23 +10,31 @@ function DetalleCliente({ cliente, onCerrar }) {
             <div className="modal-backdrop fade show"></div>
 
             {/* datos del cliente */}
-            <div className="modal fade show d-block" tabIndex="-1">
-                <div className="modal-dialog modal-dialog-centered">
+            <div 
+                className="modal fade show d-block"
+                tabIndex="-1"
+                role="dialog"
+                aria-modal="true">
+                <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                     <div className="modal-content">
 
                         <div className="modal-header">
-                            <h5 className="modal-title">Datos del cliente</h5>
+                            <h5 className="modal-title">
+                                Datos del cliente
+                            </h5>
 
                             <button
+                                type="button"
                                 className="btn-close"
                                 onClick={onCerrar}
+                                aria-label="Cerrar"
                             ></button>
                         </div>
 
                         <div className="modal-body">
                             <p><strong>ID:</strong> {cliente.id}</p>
-                            <p><strong>Nombre:</strong> {cliente.name.firstname}</p>
-                            <p><strong>Apellido:</strong> {cliente.name.lastname}</p>
+                            <p><strong>Nombre:</strong> {cliente.name?.firstname}</p>
+                            <p><strong>Apellido:</strong> {cliente.name?.lastname}</p>
                             <p><strong>Email:</strong> {cliente.email}</p>
                             <p><strong>Teléfono:</strong> {cliente.phone}</p>
                             <p><strong>Ciudad:</strong> {cliente.address.city}</p>
@@ -34,6 +42,7 @@ function DetalleCliente({ cliente, onCerrar }) {
 
                         <div className="modal-footer">
                             <button
+                                type="button"
                                 className="btn btn-secondary"
                                 onClick={onCerrar}
                             >

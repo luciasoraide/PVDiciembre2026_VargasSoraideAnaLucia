@@ -30,13 +30,15 @@ h1 {
   overflow: hidden;
 }
 
-.btn-primary, .btn-success {
+.btn-primary,
+.btn-success {
   background-color: #e78aaf;
   border-color: #e78aaf;
   color: white;
 }
 
-.btn-primary:hover, .btn-success:hover{
+.btn-primary:hover,
+.btn-success:hover{
   background-color: #d66b98;
   border-color: #d66b98;
   color: white;
@@ -80,4 +82,12 @@ h1 {
 .modal-content {
   border-radius: 12px;
   border: none;
+}
+
+.modal-backdrop {
+  z-index: 1050;
+}
+
+.modal {
+  z-index: 1055;
 }
